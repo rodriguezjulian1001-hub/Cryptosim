@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoSim · Iniciar sesión</title>
+  <link rel="icon" type="image/png" href="img/logo-icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="auth">
+  <noscript><p class="aviso-global">Necesitas activar JavaScript para usar CryptoSim.</p></noscript>
+  <main class="auth-caja">
+    <div class="auth-logo"><img src="img/logo.png" alt="CryptoSim"></div>
+    <h1 id="titulo">Iniciar sesión</h1>
+    <p class="muted" id="subtitulo">Practica invirtiendo en criptomonedas y empresas famosas, sin dinero real.</p>
+    <form id="formulario" novalidate>
+      <label class="campo" data-solo="crear">Nombre completo<input id="nombre" autocomplete="name" placeholder="Ej: Juan Pérez"></label>
+      <label class="campo" data-solo="crear">Cédula<input id="cedula" inputmode="numeric" autocomplete="off" placeholder="Solo números"></label>
+      <label class="campo"><span id="etqCorreo">Correo electrónico</span><input id="correo" type="email" autocomplete="username" placeholder="correo@ejemplo.com"></label>
+      <label class="campo">Clave<input id="clave" type="password" autocomplete="current-password" placeholder="Tu clave"></label>
+      <label class="mostrar"><input type="checkbox" id="mostrar"> Mostrar clave</label>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="enviar" class="btn primario ancho" type="submit">Iniciar sesión</button>
+      <button id="cancelar" class="btn ancho" type="button" data-solo="crear">Cancelar</button>
+    </form>
+    <div class="alterno" data-solo="entrar">
+      <p class="muted">¿Aún no tienes cuenta?</p>
+      <button id="irCrear" class="btn ancho" type="button">Crear cuenta</button>
+    </div>
+    <button id="verConsejos" class="enlace" type="button">💡 Consejos para invertir</button>
+    <p class="muted pequeno">Tu cuenta, inversiones e historial se guardan en la base de datos. Tu clave se almacena cifrada y nunca en texto plano.</p>
+  </main>
+  <div id="modal" class="modal" hidden><div class="hoja" id="hoja"></div></div>
+  <script>
+    (function () {
+      function aviso(t) { var p = document.createElement("p"); p.className = "aviso-global"; p.textContent = t; document.body.insertBefore(p, document.body.firstChild); }
+      document.getElementById("formulario").addEventListener("submit", function (e) { e.preventDefault(); });  // nunca recargar la página
+      if (location.protocol === "file:") { aviso("Abriste este archivo directamente. Ejecuta «python main.py» y entra a la dirección que aparece en la terminal (por ejemplo http://127.0.0.1:8000)."); return; }
+      setTimeout(function () { if (!document.documentElement.dataset.listo) aviso("La página no pudo iniciar. Presiona Ctrl + F5. Si sigue igual, revisa la terminal donde ejecutaste main.py."); }, 4000);
+    })();
+  </script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

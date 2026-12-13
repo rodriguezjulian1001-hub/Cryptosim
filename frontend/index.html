@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoSim · Simulador de inversiones</title>
+  <link rel="icon" type="image/png" href="img/logo-icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <noscript><p class="aviso-global">Necesitas activar JavaScript para usar CryptoSim.</p></noscript>
+  <div class="app">
+    <header class="top">
+      <a class="marca" href="index.html" aria-label="CryptoSim, inicio"><img src="img/logo-horizontal.png" alt="CryptoSim"></a>
+      <div class="card"><span>Saldo disponible</span><strong id="saldo">$0</strong></div>
+      <div class="card"><span>Invertido</span><strong id="invertido">$0</strong></div>
+      <div class="card"><span>Patrimonio total</span><strong id="patrimonio">$0</strong><em id="ganancia"></em></div>
+      <div class="reloj"><strong id="reloj">1:00</strong></div>
+      <div class="acciones">
+        <button id="btnRonda" class="btn primario">▶ Empezar ronda</button>
+        <button id="btnTerminar" class="btn" hidden>■ Terminar ronda</button>
+        <button id="btnReiniciar" class="btn">↻ Reiniciar cuenta</button>
+        <button id="btnAprender" class="btn">🎓 Aprender</button>
+        <button id="btnConsejos" class="btn">💡 Consejos</button>
+        <span class="usuario"><span id="uNombre"></span><button id="btnSalir" class="btn">Salir</button></span>
+      </div>
+    </header>
+
+    <div class="barra"><i id="barra"></i></div>
+    <div class="noticia"><b id="notBadge">Mercado</b><span id="notTexto">Aún no hay noticias. Elige un activo y empieza.</span><small id="animo"></small></div>
+
+    <main class="grid">
+      <aside class="col-lista">
+        <div class="filtros">
+          <input id="buscar" type="search" placeholder="Buscar empresa o moneda…" aria-label="Buscar">
+          <div class="fchips">
+            <button class="fchip on" data-f="todos">Todos</button><button class="fchip" data-f="Cripto">Cripto</button>
+            <button class="fchip" data-f="Acción">Acciones</button><button class="fchip" data-f="mios">Mis inversiones</button>
+          </div>
+        </div>
+        <div class="lista" id="lista" aria-label="Activos"></div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-cab">
+          <div class="id"><span id="aLogo"></span><div><h2 id="aNombre"></h2><small id="aDesc"></small></div></div>
+          <div class="der"><strong id="aPrecio"></strong><b id="aCambio"></b></div>
+        </div>
+        <canvas id="grafico"></canvas>
+        <p class="muted" id="tTiene"></p>
+        <div class="slider-cab"><label for="slider">Cantidad a comprar</label><b id="tCant"></b></div>
+        <input type="range" id="slider" min="0" max="1" step="1" value="0">
+        <div class="chips">
+          <button class="chip" data-p="25">25%</button><button class="chip" data-p="50">50%</button>
+          <button class="chip" data-p="75">75%</button><button class="chip" data-p="100">Máx</button>
+        </div>
+        <p class="eq" id="tEq"></p>
+        <div class="trade">
+          <button id="btnComprar" class="btn compra">Comprar</button>
+          <button id="btnMitad" class="btn venta">Vender mitad</button>
+          <button id="btnTodo" class="btn venta">Vender todo</button>
+        </div>
+      </section>
+
+      <aside class="lateral">
+        <div class="tabs">
+          <button class="tab on" data-tab="ops">Operaciones</button>
+          <button class="tab" data-tab="port">Mi portafolio</button>
+          <button class="tab" data-tab="hist">Historial</button>
+        </div>
+        <div id="tabOps" class="tabbody"><ul id="registro" class="lista-simple"></ul></div>
+        <div id="tabPort" class="tabbody" hidden><ul id="portafolio" class="lista-simple"></ul></div>
+        <div id="tabHist" class="tabbody" hidden>
+          <div class="resumen">
+            <div><span>Balance total</span><b id="hsBalance">-</b></div>
+            <div><span>Total ganado</span><b id="hsGanado">-</b></div>
+            <div><span>Total perdido</span><b id="hsPerdido">-</b></div>
+            <div><span>Rondas ganadas</span><b id="hsRondas">-</b></div>
+          </div>
+          <ul id="rondas" class="lista-simple"></ul>
+          <button id="btnBorrar" class="btn">Borrar historial</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Creado por Nicolas Vargas, Hemmer Romero y Julian Rodriguez · Tus datos se guardan en MySQL · Información educativa, no es asesoría financiera</footer>
+  </div>
+
+  <div id="modal" class="modal" hidden><div class="hoja" id="hoja"></div></div>
+ <script>
+    (function () {
+      function aviso(t) { var p = document.createElement("p"); p.className = "aviso-global"; p.textContent = t; document.body.insertBefore(p, document.body.firstChild); }
+      if (location.protocol === "file:") { aviso("Abriste este archivo directamente. Ejecuta «python main.py» y entra a la dirección que aparece en la terminal (por ejemplo http://127.0.0.1:8000)."); return; }
+      setTimeout(function () { if (!document.documentElement.dataset.listo) aviso("La página no pudo iniciar. Presiona Ctrl + F5. Si sigue igual, revisa la terminal donde ejecutaste main.py."); }, 4000);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
