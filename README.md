@@ -106,7 +106,6 @@ SELECT u.nombre, COUNT(*) rondas, SUM(r.ganancia) total FROM rondas r JOIN usuar
 - **«MySQL rechazó el usuario o la clave»:** revisa `DB_USER` y `DB_PASSWORD` en `.env`.
 - **«Falta el conector de MySQL»:** ejecuta `pip install -r requirements.txt`.
 - **«Iniciar sesión» no hace nada:** entra por http://127.0.0.1:8000, no abriendo el HTML con doble clic. Prueba Ctrl + F5.
-- **Las cuentas del modo demostración anterior ya no existen:** ahora hay que crear cuenta; las claves se verifican de verdad.
 
 ## Notas
 - Los logos se cargan de internet; sin conexión se ven las letras del símbolo.
