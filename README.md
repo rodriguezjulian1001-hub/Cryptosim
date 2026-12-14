@@ -69,7 +69,7 @@ simulador-mercado/
           lecciones.js  <- Academia (lecciones, glosario, calculadora)
           tour.js       <- guía paso a paso
           progreso.js   <- qué ha visto/completado el usuario (se guarda en MySQL)
-
+```
 
 ## Tablas de la base de datos
 | Tabla | Para qué sirve |
